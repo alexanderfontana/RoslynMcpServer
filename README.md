@@ -43,7 +43,7 @@ Roslyn MCP Server is a [Model Context Protocol (MCP)](https://modelcontextprotoc
 
 Before installing, make sure you have:
 
-1. **.NET 9.0 SDK or later** -- [Download here](https://dotnet.microsoft.com/download/dotnet/9.0)
+1. **.NET 11.0 SDK or later** -- [Download here](https://dotnet.microsoft.com/download/dotnet/11.0)
 2. **A C# solution (`.sln` or `.slnx`) or project (`.csproj`) to work with**
 
 Verify your .NET SDK version:
@@ -52,7 +52,7 @@ Verify your .NET SDK version:
 dotnet --version
 ```
 
-The output should be `9.0.x` or higher.
+The output should be `11.0.x` or higher.
 
 ---
 
@@ -327,13 +327,13 @@ Claude will call `rename_symbol` with `preview: true` and show you the affected 
 
 ## Troubleshooting
 
-### .NET 9 SDK not found
+### .NET 11 SDK not found
 
 If you see errors about the SDK not being found:
 
 1. Verify the SDK is installed: `dotnet --list-sdks`
-2. Make sure .NET 9.0 or later appears in the list
-3. If not, install it from [https://dotnet.microsoft.com/download/dotnet/9.0](https://dotnet.microsoft.com/download/dotnet/9.0)
+2. Make sure .NET 11.0 or later appears in the list
+3. If not, install it from [https://dotnet.microsoft.com/download/dotnet/11.0](https://dotnet.microsoft.com/download/dotnet/11.0)
 
 ### MSBuild or solution loading issues
 

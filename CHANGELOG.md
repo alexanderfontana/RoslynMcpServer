@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 ## [Unreleased]
 
 ### Changed
+- The solution and all seven of its projects now target .NET 11 (`net11.0`) instead of `net9.0`, and `global.json` pins SDK 11.0.100 with `rollForward: latestFeature`. NuGet dependencies moved to their current versions: Microsoft.Build.Locator 1.6.1 → 1.11.2, Microsoft.CodeAnalysis.CSharp.Workspaces and Microsoft.CodeAnalysis.Workspaces.MSBuild 5.0.0 → 5.12.0, Microsoft.NET.Test.Sdk → 18.12.0, xunit.runner.visualstudio → 4.0.1, coverlet.collector → 10.1.1, and Xunit.SkippableFact → 1.5.85 (xunit stays at 2.9.3). The explicit `System.Text.Json` references are gone because it now ships with the shared framework (NU1510), and `Microsoft.Build.Framework` plus `Microsoft.NET.StringTools` are pinned with `ExcludeAssets="runtime"` and `PrivateAssets="all"` so the new Microsoft.Build.Locator MSBL001 check passes and MSBuild still binds to the SDK's own MSBuild at run time. CI workflows now install `11.0.x`, and the README plus CONTRIBUTING prerequisites say .NET 11.
 - `convert_to_async` `WithMethodName` now uses `EscapedIdentifier` as defensive hardening (#3642). A reserved `newName` such as `class` is written as `@class` rather than a bare `class`. This is not a user-visible compile fix: `needsRename` is only true when the name becomes `*Async`, which is never a reserved keyword, and with `renameToAsync` false the original `@class()` token is left unchanged. Ordinary names, and `renameToAsync` names such as `classAsync`, stay unescaped.
 
 ### Fixed
